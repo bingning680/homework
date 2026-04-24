@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicago Parking Meter - Web</title>
+    <link rel="stylesheet" href="parking-meter-web.css">
+</head>
+<body>
+    <div class="kiosk-container">
+        
+        <!-- Progress Indicator -->
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="1">
+                <div class="progress-circle">1</div>
+                <div class="progress-label">Start</div>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="progress-circle">2</div>
+                <div class="progress-label">Plate</div>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="progress-circle">3</div>
+                <div class="progress-label">Time</div>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="progress-circle">4</div>
+                <div class="progress-label">Review</div>
+            </div>
+            <div class="progress-step" data-step="5">
+                <div class="progress-circle">5</div>
+                <div class="progress-label">Pay</div>
+            </div>
+        </div>
+
+        <!-- Screen 1: Start Screen -->
+        <div class="screen active" id="startScreen">
+            <div class="screen-header">
+                <div class="city-logo">CITY OF CHICAGO</div>
+                <h1>PARKING METER</h1>
+                <div class="zone-badge">ZONE 123 • $2.00/HR</div>
+            </div>
+            
+            <div class="screen-content">
+                <div class="start-prompt">
+                    <div class="touch-icon">👆</div>
+                    <h2>TOUCH SCREEN<br>TO BEGIN</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 2: License Plate Entry -->
+        <div class="screen" id="plateScreen">
+            <div class="screen-header">
+                <div class="city-logo">CITY OF CHICAGO</div>
+                <h1>ENTER LICENSE PLATE</h1>
+            </div>
+            
+            <div class="screen-content">
+                <div class="instruction-panel">
+                    <p>Enter your license plate number</p>
+                    <p class="instruction-detail">For 2-line plates: Enter top line, then bottom line</p>
+                    <p class="instruction-example">Example: ABC 1234 → ABC1234</p>
+                </div>
+                
+                <div class="plate-display">
+                    <div class="plate-frame">
+                        <div class="plate-state">ILLINOIS</div>
+                        <div class="plate-number" id="plateInput">_______</div>
+                    </div>
+                </div>
+                
+                <div class="keyboard">
+                    <div class="keyboard-row">
+                        <button class="key" onclick="addChar('1')">1</button>
+                        <button class="key" onclick="addChar('2')">2</button>
+                        <button class="key" onclick="addChar('3')">3</button>
+                        <button class="key" onclick="addChar('4')">4</button>
+                        <button class="key" onclick="addChar('5')">5</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="key" onclick="addChar('6')">6</button>
+                        <button class="key" onclick="addChar('7')">7</button>
+                        <button class="key" onclick="addChar('8')">8</button>
+                        <button class="key" onclick="addChar('9')">9</button>
+                        <button class="key" onclick="addChar('0')">0</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="key" onclick="addChar('A')">A</button>
+                        <button class="key" onclick="addChar('B')">B</button>
+                        <button class="key" onclick="addChar('C')">C</button>
+                        <button class="key" onclick="addChar('D')">D</button>
+                        <button class="key" onclick="addChar('E')">E</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="key" onclick="addChar('F')">F</button>
+                        <button class="key" onclick="addChar('G')">G</button>
+                        <button class="key" onclick="addChar('H')">H</button>
+                        <button class="key" onclick="addChar('I')">I</button>
+                        <button class="key" onclick="addChar('J')">J</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="key" onclick="addChar('K')">K</button>
+                        <button class="key" onclick="addChar('L')">L</button>
+                        <button class="key" onclick="addChar('M')">M</button>
+                        <button class="key" onclick="addChar('N')">N</button>
+                        <button class="key" onclick="addChar('O')">O</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="key" onclick="addChar('P')">P</button>
+                        <button class="key" onclick="addChar('Q')">Q</button>
+                        <button class="key" onclick="addChar('R')">R</button>
+                        <button class="key" onclick="addChar('S')">S</button>
+                        <button class="key" onclick="addChar('T')">T</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="key" onclick="addChar('U')">U</button>
+                        <button class="key" onclick="addChar('V')">V</button>
+                        <button class="key" onclick="addChar('W')">W</button>
+                        <button class="key" onclick="addChar('X')">X</button>
+                        <button class="key" onclick="addChar('Y')">Y</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="key key-wide" onclick="addChar('Z')">Z</button>
+                        <button class="key key-delete" onclick="deleteLast()">DELETE</button>
+                    </div>
+                </div>
+                
+                <div class="button-row">
+                    <button class="btn-back" onclick="goToScreen('startScreen', 1)">BACK</button>
+                    <button class="btn-primary" onclick="goToScreen('timeScreen', 3)" id="plateNextBtn" disabled>CONTINUE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Time Selection -->
+        <div class="screen" id="timeScreen">
+            <div class="screen-header">
+                <div class="city-logo">CITY OF CHICAGO</div>
+                <h1>SELECT TIME</h1>
+            </div>
+            
+            <div class="screen-content">
+                <div class="time-grid">
+                    <button class="time-card" onclick="selectTime(15, 0.50)">
+                        <div class="time-duration">15 MIN</div>
+                        <div class="time-cost">$0.50</div>
+                    </button>
+                    <button class="time-card" onclick="selectTime(30, 1.00)">
+                        <div class="time-duration">30 MIN</div>
+                        <div class="time-cost">$1.00</div>
+                    </button>
+                    <button class="time-card" onclick="selectTime(45, 1.50)">
+                        <div class="time-duration">45 MIN</div>
+                        <div class="time-cost">$1.50</div>
+                    </button>
+                    <button class="time-card" onclick="selectTime(60, 2.00)">
+                        <div class="time-duration">1 HOUR</div>
+                        <div class="time-cost">$2.00</div>
+                    </button>
+                    <button class="time-card" onclick="selectTime(90, 3.00)">
+                        <div class="time-duration">1.5 HOURS</div>
+                        <div class="time-cost">$3.00</div>
+                    </button>
+                    <button class="time-card" onclick="selectTime(120, 4.00)">
+                        <div class="time-duration">2 HOURS</div>
+                        <div class="time-cost">$4.00</div>
+                    </button>
+                </div>
+                
+                <div class="total-panel">
+                    <div class="total-label">TOTAL AMOUNT</div>
+                    <div class="total-amount" id="totalCost">$0.00</div>
+                </div>
+                
+                <div class="button-row">
+                    <button class="btn-back" onclick="goToScreen('plateScreen', 2)">BACK</button>
+                    <button class="btn-primary" onclick="goToScreen('reviewScreen', 4)" id="timeNextBtn" disabled>CONTINUE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Review -->
+        <div class="screen" id="reviewScreen">
+            <div class="screen-header">
+                <div class="city-logo">CITY OF CHICAGO</div>
+                <h1>CONFIRM DETAILS</h1>
+            </div>
+            
+            <div class="screen-content">
+                <div class="review-panel">
+                    <div class="review-row">
+                        <div class="review-label">LICENSE PLATE</div>
+                        <div class="review-value" id="reviewPlate">ABC1234</div>
+                        <button class="btn-edit" onclick="goToScreen('plateScreen', 2)">EDIT</button>
+                    </div>
+                    
+                    <div class="review-row">
+                        <div class="review-label">PARKING TIME</div>
+                        <div class="review-value" id="reviewTime">30 MINUTES</div>
+                        <button class="btn-edit" onclick="goToScreen('timeScreen', 3)">EDIT</button>
+                    </div>
+                    
+                    <div class="review-row">
+                        <div class="review-label">ZONE</div>
+                        <div class="review-value">123</div>
+                    </div>
+                    
+                    <div class="review-total">
+                        <div class="review-total-label">TOTAL</div>
+                        <div class="review-total-amount" id="reviewTotal">$1.00</div>
+                    </div>
+                </div>
+                
+                <div class="button-row">
+                    <button class="btn-back" onclick="goToScreen('timeScreen', 3)">BACK</button>
+                    <button class="btn-primary" onclick="goToScreen('paymentScreen', 5)">PAY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 5: Payment -->
+        <div class="screen" id="paymentScreen">
+            <div class="screen-header">
+                <div class="city-logo">CITY OF CHICAGO</div>
+                <h1>PAYMENT</h1>
+            </div>
+            
+            <div class="screen-content">
+                <div class="payment-info">
+                    <div class="payment-amount-display">
+                        <div class="payment-label">AMOUNT DUE</div>
+                        <div class="payment-amount" id="paymentAmount">$1.00</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="payment-detail-row">
+                            <span>PLATE:</span>
+                            <span id="paymentPlate">ABC1234</span>
+                        </div>
+                        <div class="payment-detail-row">
+                            <span>TIME:</span>
+                            <span id="paymentTime">30 MIN</span>
+                        </div>
+                        <div class="payment-detail-row">
+                            <span>ZONE:</span>
+                            <span>123</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-methods">
+                    <button class="payment-option" onclick="processPayment('card')">
+                        <div class="payment-icon">💳</div>
+                        <div class="payment-label">INSERT CARD</div>
+                    </button>
+                    
+                    <button class="payment-option" onclick="processPayment('tap')">
+                        <div class="payment-icon">📱</div>
+                        <div class="payment-label">TAP TO PAY</div>
+                    </button>
+                    
+                    <button class="payment-option" onclick="processPayment('coin')">
+                        <div class="payment-icon">🪙</div>
+                        <div class="payment-label">INSERT COINS</div>
+                    </button>
+                </div>
+                
+                <div class="button-row">
+                    <button class="btn-back" onclick="goToScreen('reviewScreen', 4)">BACK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 6: Confirmation -->
+        <div class="screen" id="confirmationScreen">
+            <div class="screen-header">
+                <div class="city-logo">CITY OF CHICAGO</div>
+                <h1>PAYMENT COMPLETE</h1>
+            </div>
+            
+            <div class="screen-content">
+                <div class="success-panel">
+                    <div class="success-icon">✓</div>
+                    <div class="success-message">PARKING ACTIVE</div>
+                    
+                    <div class="confirmation-info">
+                        <div class="confirmation-row">
+                            <span>PLATE:</span>
+                            <span id="confirmPlate">ABC1234</span>
+                        </div>
+                        <div class="confirmation-row">
+                            <span>EXPIRES:</span>
+                            <span id="confirmExpiry">2:30 PM</span>
+                        </div>
+                        <div class="confirmation-row">
+                            <span>ZONE:</span>
+                            <span>123</span>
+                        </div>
+                    </div>
+                    
+                    <div class="receipt-notice">RECEIPT PRINTING BELOW</div>
+                </div>
+                
+                <button class="btn-primary" onclick="resetMeter()">NEW TRANSACTION</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="parking-meter.js"></script>
+</body>
+</html>
